@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Беззубик — Полёт над островом</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ЭКРАН СТАРТА -->
+  <div id="start-screen" class="screen active">
+    <div class="stars-bg"></div>
+    <div class="start-content">
+      <div class="title-block">
+        <div class="title-dragon">🐉</div>
+        <h1 class="game-title">БЕЗЗУБИК</h1>
+        <p class="game-subtitle">Полёт над островом Олух</p>
+      </div>
+      <div class="instructions">
+        <div class="key-hint"><span class="key">↑</span><span class="key">↓</span> или <span class="key">W</span><span class="key">S</span> — смена полосы</div>
+        <div class="key-hint">Или <span class="key">TAP</span> по верхней / нижней половине экрана</div>
+      </div>
+      <button id="start-btn" class="btn-main">ЛЕТЕТЬ!</button>
+      <div class="high-score-display">Рекорд: <span id="high-score-val">0</span></div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ИГРЫ -->
+  <div id="game-screen" class="screen">
+    <canvas id="gameCanvas"></canvas>
+    <div id="hud">
+      <div id="score-box">
+        <span class="hud-label">СЧЁТ</span>
+        <span id="score">0</span>
+      </div>
+      <div id="lives-box">
+        <span class="hud-label">ЖИЗНИ</span>
+        <span id="lives">❤️❤️❤️</span>
+      </div>
+      <div id="speed-box">
+        <span class="hud-label">СКОРОСТЬ</span>
+        <span id="speed-val">1x</span>
+      </div>
+    </div>
+    <div id="lane-indicators">
+      <div class="lane-dot" id="dot-0"></div>
+      <div class="lane-dot" id="dot-1"></div>
+      <div class="lane-dot" id="dot-2"></div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ПАУЗЫ -->
+  <div id="pause-screen" class="screen overlay">
+    <div class="overlay-box">
+      <h2>ПАУЗА</h2>
+      <button id="resume-btn" class="btn-main">Продолжить</button>
+      <button id="quit-btn" class="btn-secondary">В меню</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН КОНЦА -->
+  <div id="gameover-screen" class="screen overlay">
+    <div class="overlay-box">
+      <div class="crash-emoji">💥</div>
+      <h2>УПАЛ!</h2>
+      <div class="result-score">Счёт: <span id="final-score">0</span></div>
+      <div class="result-best">Рекорд: <span id="best-score">0</span></div>
+      <div id="new-record-badge" class="badge hidden">🏆 Новый рекорд!</div>
+      <button id="restart-btn" class="btn-main">Снова!</button>
+      <button id="menu-btn" class="btn-secondary">В меню</button>
+    </div>
+  </div>
+
+  <!-- КНОПКА ПАУЗЫ -->
+  <button id="pause-btn" class="pause-btn hidden">⏸</button>
+
+  <script src="dragon.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
